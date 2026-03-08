@@ -1,0 +1,71 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# GitHub Integration
+# ─────────────────────────────────────────────────────────────────────────────
+github:
+  # Required: set via GITHUB_TOKEN environment variable or override here.
+  # The token needs: repo, read:org scopes for full access.
+  token: ${GITHUB_TOKEN:}
+
+  api:
+    base-url: https://api.github.com
+    # Max seconds to wait for a single HTTP response from GitHub
+    timeout-seconds: 30
+    # Max parallel threads used to fetch repository collaborators concurrently
+    max-concurrent-requests: 20
+    # Items per page (GitHub max is 100)
+    per-page: 100
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Spring
+# ─────────────────────────────────────────────────────────────────────────────
+spring:
+  application:
+    name: github-org-access-report
+
+  jackson:
+    # Converts Java camelCase to JSON snake_case automatically
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Server
+# ─────────────────────────────────────────────────────────────────────────────
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Logging
+# ─────────────────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.github.accessreport: INFO
+    org.springframework.web: WARN
+    org.springframework.cache: DEBUG
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Actuator
+# ─────────────────────────────────────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, caches
+  endpoint:
+    health:
+      show-details: always
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OpenAPI / Swagger UI
+# ─────────────────────────────────────────────────────────────────────────────
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
